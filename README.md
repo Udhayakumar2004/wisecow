@@ -1,5 +1,5 @@
 # Wisecow – Dockerized Kubernetes Application
-
+[![Wisecow Docker CI](https://github.com/Udhayakumar2004/wisecow/actions/workflows/docker-build.yml/badge.svg)](https://github.com/Udhayakumar2004/wisecow/actions/workflows/docker-build.yml)
 A containerized Wisecow application deployed on Kubernetes using Minikube, with NGINX Ingress and HTTPS/TLS.
 
 ## Project Overview
