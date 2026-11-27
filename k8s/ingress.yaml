@@ -6,10 +6,12 @@ metadata:
   namespace: wisecow
 spec:
   ingressClassName: nginx
+
   tls:
     - hosts:
         - wisecow.local
       secretName: wisecow-tls
+
   rules:
     - host: wisecow.local
       http:

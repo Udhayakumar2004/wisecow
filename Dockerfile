@@ -5,11 +5,11 @@ FROM ubuntu:24.04
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     fortune-mod \
+    fortunes-min \
     cowsay \
     netcat-openbsd \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-
 # fortune and cowsay are installed under /usr/games
 ENV PATH="/usr/games:${PATH}"
 

@@ -3,44 +3,43 @@
 SRVPORT=4499
 RSPFILE=response
 
-rm -f $RSPFILE
-mkfifo $RSPFILE
-
-get_api() {
-	read line
-	echo $line
-}
+rm -f "$RSPFILE"
+mkfifo "$RSPFILE"
 
 handleRequest() {
-    # 1) Process the request
-	get_api
-	mod=`fortune`
+    while IFS= read -r line; do
+        line=${line%$'\r'}
+        [ -z "$line" ] && break
+    done
 
-cat <<EOF > $RSPFILE
-HTTP/1.1 200
+    mod=$(fortune)
+    body="<html><body><pre>$(cowsay "$mod")</pre></body></html>"
 
-
-<pre>`cowsay $mod`</pre>
-EOF
+    {
+        printf 'HTTP/1.1 200 OK\r\n'
+        printf 'Content-Type: text/html; charset=utf-8\r\n'
+        printf 'Connection: close\r\n'
+        printf 'Content-Length: %s\r\n' "${#body}"
+        printf '\r\n%s' "$body"
+    } > "$RSPFILE"
 }
 
 prerequisites() {
-	command -v cowsay >/dev/null 2>&1 &&
-	command -v fortune >/dev/null 2>&1 || 
-		{ 
-			echo "Install prerequisites."
-			exit 1
-		}
+    command -v cowsay >/dev/null 2>&1 &&
+    command -v fortune >/dev/null 2>&1 || {
+        echo "Install prerequisites."
+        exit 1
+    }
 }
 
 main() {
-	prerequisites
-	echo "Wisdom served on port=$SRVPORT..."
+    prerequisites
+    echo "Wisdom served on port=$SRVPORT..."
 
-	while [ 1 ]; do
-		cat $RSPFILE | nc -lN $SRVPORT | handleRequest
-		sleep 0.01
-	done
+    while true; do
+        cat "$RSPFILE" | nc -lN "$SRVPORT" | handleRequest
+        sleep 0.01
+    done
 }
 
 main
