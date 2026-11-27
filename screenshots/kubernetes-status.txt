@@ -1,0 +1,13 @@
+KUBERNETES PODS
+NAME                                  READY   STATUS    RESTARTS   AGE
+wisecow-deployment-6d948f447f-4qwxk   1/1     Running   0          4h8m
+wisecow-deployment-6d948f447f-l6p2m   1/1     Running   0          4h8m
+
+KUBERNETES SERVICES
+NAME              TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+wisecow-service   NodePort   10.101.46.180   <none>        80:30499/TCP   20h
+
+KUBERNETES INGRESS
+NAME              CLASS   HOSTS           ADDRESS        PORTS     AGE
+wisecow-ingress   nginx   wisecow.local   192.168.49.2   80, 443   19h
+
