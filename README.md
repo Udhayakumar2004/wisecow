@@ -40,6 +40,55 @@ flowchart TD
 - Random fortune messages using Fortune and Cowsay.
 - Non-root container execution.
 
+## Deployment Guide
+
+### 1. Build Docker Image
+
+```bash
+docker build -t wisecow:latest .
+```
+
+### 2. Start Minikube
+
+```bash
+minikube start
+```
+
+### 3. Load Docker Image
+
+```bash
+minikube image load wisecow:latest
+```
+
+### 4. Deploy Kubernetes Resources
+
+```bash
+kubectl apply -f k8s/
+```
+
+### 5. Verify Deployment
+
+```bash
+kubectl get pods -n wisecow
+kubectl get services -n wisecow
+kubectl get ingress -n wisecow
+```
+
+### 6. Access Application
+
+Start HTTPS port forwarding:
+
+```bash
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8443:443
+```
+
+Open:
+
+https://wisecow.local:8443
+
+**Note:** Install the NGINX Ingress controller, configure the local hosts file, and create the TLS secret before accessing the application.
+
+
 ## Deployment Verification
 
 | Component | Result |
